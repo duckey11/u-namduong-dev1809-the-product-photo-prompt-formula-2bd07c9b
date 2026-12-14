@@ -1,16 +1,14 @@
 import os
 
-ENTRY = """Fill-in prompt:
-Product photo of [PRODUCT: ___], lighting: softbox left 45°, white bounce right, soft shadow under; background: seamless white; camera angle: slightly above eye-level, 15° top-down; lens: 85mm, f/8, sharp label/detail; style: square, centered with safe margins, product fills 70% frame, true-to-life color, no props, hands, text, watermark.
+ENTRY = """FORMULA: [PRODUCT: material+color+label], [LIGHTING: soft-window/softbox-45°/backlit], [BACKGROUND: stone/linen/seamless], [ANGLE: eye-level/45°/flat-lay], [LENS: 85mm-f/8-sharp/50mm-f/2.8-bokeh], [STYLE: e-commerce/editorial], true color, centered hero, soft shadow, product fills 70% of frame, clean negative space, no hands, clutter, text, watermark.
 
-Filled example:
-Product photo of amber glass honey jar with cream label, lighting: softbox left 45°, white bounce right, soft shadow under; background: seamless white; camera angle: slightly above eye-level, 15° top-down; lens: 85mm, f/8, sharp label/detail; style: square, centered with safe margins, product fills 70% frame, true-to-life color, no props, hands, text, watermark.
+EXAMPLE: Matte sage ceramic matcha bowl, warm green tea inside, speckled glaze, dark unglazed foot, bamboo whisk resting at right, diffused morning window light from the left, rumpled natural linen over pale oak, 45° angle, 85mm at f/5.6, rim texture and whisk tines crisp, calm editorial style; white foam board opposite the window lifts shadows, kills glaze glare, and keeps the bowl's round form.
 """
 
 
 def main():
     if not os.path.isdir("/output"):
-        os.makedirs("/output", mode=0o755)
+        os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
