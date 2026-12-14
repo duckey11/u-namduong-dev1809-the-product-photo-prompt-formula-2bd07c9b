@@ -19,8 +19,9 @@ def write_entry():
     """Create /output if needed, then write entry.txt as UTF-8."""
     os.makedirs("/output", exist_ok=True)
     entry_path = os.path.join("/output", "entry.txt")
-    with open(entry_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(ENTRY_TEXT)
+    # newline="\n" keeps the paragraph break and trailing newline exact.
+    with open(entry_path, "w", encoding="utf-8", newline="\n") as entry_file:
+        entry_file.write(ENTRY_TEXT)
     os.chmod(entry_path, 0o644)
 
 
