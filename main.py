@@ -14,7 +14,7 @@ EXAMPLE = "EXAMPLE: Matte sage ceramic matcha bowl, warm green tea inside, speck
 
 
 def main() -> None:
-    # Two paragraphs, one blank line between them, one final newline.
+    # Entry layout: two paragraphs, one blank line between them, one final newline.
     text = f"{FORMULA}\n\n{EXAMPLE}\n"
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(text, encoding="utf-8")
